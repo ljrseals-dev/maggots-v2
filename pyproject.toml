@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maggots"
+version = "0.2.0"
+description = "Modular PyTorch model and pipeline orchestration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Lewis James Seals Jr." }]
+dependencies = []
+
+[project.optional-dependencies]
+torch = ["torch>=2.4"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+maggots = "maggots.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["maggots*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
